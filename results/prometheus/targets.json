@@ -1,0 +1,29 @@
+{
+  "activeTargets": [
+    {
+      "discoveredLabels": {
+        "__address__": "127.0.0.1:43199",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "1s",
+        "__scrape_timeout__": "1s",
+        "job": "cars_monitoring"
+      },
+      "labels": {
+        "instance": "127.0.0.1:43199",
+        "job": "cars_monitoring"
+      },
+      "scrapePool": "cars_monitoring",
+      "scrapeUrl": "http://127.0.0.1:43199/metrics",
+      "globalUrl": "http://b358a9cf0d53:43199/metrics",
+      "lastError": "",
+      "lastScrape": "2026-12-07T07:57:55.628016128-06:00",
+      "lastScrapeDuration": 0.001975209,
+      "health": "up",
+      "scrapeInterval": "1s",
+      "scrapeTimeout": "1s"
+    }
+  ],
+  "droppedTargets": [],
+  "droppedTargetCounts": null
+}

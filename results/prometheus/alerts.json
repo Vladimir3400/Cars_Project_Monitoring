@@ -1,0 +1,36 @@
+{
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "CatBoostF1Low",
+        "instance": "127.0.0.1:43199",
+        "job": "cars_monitoring",
+        "pipeline": "catboost",
+        "severity": "warning",
+        "window": "current"
+      },
+      "annotations": {
+        "summary": "F1 CatBoost ниже порога"
+      },
+      "state": "firing",
+      "activeAt": "2026-12-07T13:57:51.455368578Z",
+      "value": "1.7167381974248927e-01"
+    },
+    {
+      "labels": {
+        "alertname": "CarsEventsF1Low",
+        "instance": "127.0.0.1:43199",
+        "job": "cars_monitoring",
+        "pipeline": "cars_events",
+        "severity": "warning",
+        "window": "current"
+      },
+      "annotations": {
+        "summary": "F1 событий подсчёта ниже порога"
+      },
+      "state": "firing",
+      "activeAt": "2026-12-07T13:57:51.455368578Z",
+      "value": "6.666666666666666e-01"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+column,method,score,threshold,drift
+age,ks,1.3598954602798138e-05,0.01,True
+speed_limit,ks,0.21939649929677082,0.01,False
+vehicle_count,ks,0.1082872208757189,0.01,False
+role,jensenshannon,0.01890462074367453,0.08,False
+road_type,jensenshannon,0.05044539110880374,0.08,False
+light_conditions,jensenshannon,0.021840765456871594,0.08,False
+weather_conditions,jensenshannon,0.058947358291270395,0.08,False
+road_surface,jensenshannon,0.06675066414662699,0.08,False
+area_type,jensenshannon,0.0077854547370713465,0.08,False
+day_of_week,jensenshannon,0.04150723516162947,0.08,False
+sex,jensenshannon,0.005660973337785616,0.08,False
+target,jensenshannon,0.09712859770473944,0.08,True
+prediction,jensenshannon,0.026557563780590838,0.08,False

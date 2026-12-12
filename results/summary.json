@@ -1,0 +1,204 @@
+{
+  "dataset": {
+    "name": "STATS19 2024",
+    "rows": 12000,
+    "sha256_csv": "9ce337fc2f6d985e47a33ff3dd1858f0b11b72c3726bc58b3ba7488186c52eb6",
+    "positive_class": "serious or fatal injury"
+  },
+  "source_project_commit": "03de13365114f0d98a7a0835062572796bf28cde",
+  "model": {
+    "features": [
+      "age",
+      "speed_limit",
+      "vehicle_count",
+      "role",
+      "road_type",
+      "light_conditions",
+      "weather_conditions",
+      "road_surface",
+      "area_type",
+      "day_of_week"
+    ],
+    "categorical_features": [
+      "role",
+      "road_type",
+      "light_conditions",
+      "weather_conditions",
+      "road_surface",
+      "area_type",
+      "day_of_week"
+    ],
+    "decision_threshold": 0.49,
+    "validation_f1": 0.33295063145809417,
+    "windows": {
+      "reference": {
+        "size": 1000,
+        "mean_age": 40.923,
+        "positive_share": 0.156,
+        "precision": 0.24018475750577367,
+        "recall": 0.6666666666666666,
+        "f1": 0.3531409168081494
+      },
+      "current": {
+        "size": 1000,
+        "mean_age": 45.015,
+        "positive_share": 0.07,
+        "precision": 0.10101010101010101,
+        "recall": 0.5714285714285714,
+        "f1": 0.17167381974248927
+      }
+    }
+  },
+  "cars_events": {
+    "reference": {
+      "events": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "current": {
+      "events": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "f1": 0.6666666666666666
+    }
+  },
+  "drift": {
+    "age": {
+      "method": "ks",
+      "score": 1.3598954602798138e-05,
+      "threshold": 0.01,
+      "drift": true
+    },
+    "speed_limit": {
+      "method": "ks",
+      "score": 0.21939649929677082,
+      "threshold": 0.01,
+      "drift": false
+    },
+    "vehicle_count": {
+      "method": "ks",
+      "score": 0.1082872208757189,
+      "threshold": 0.01,
+      "drift": false
+    },
+    "role": {
+      "method": "jensenshannon",
+      "score": 0.01890462074367453,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "road_type": {
+      "method": "jensenshannon",
+      "score": 0.05044539110880374,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "light_conditions": {
+      "method": "jensenshannon",
+      "score": 0.021840765456871594,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "weather_conditions": {
+      "method": "jensenshannon",
+      "score": 0.058947358291270395,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "road_surface": {
+      "method": "jensenshannon",
+      "score": 0.06675066414662699,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "area_type": {
+      "method": "jensenshannon",
+      "score": 0.0077854547370713465,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "day_of_week": {
+      "method": "jensenshannon",
+      "score": 0.04150723516162947,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "sex": {
+      "method": "jensenshannon",
+      "score": 0.005660973337785616,
+      "threshold": 0.08,
+      "drift": false
+    },
+    "target": {
+      "method": "jensenshannon",
+      "score": 0.09712859770473944,
+      "threshold": 0.08,
+      "drift": true
+    },
+    "prediction": {
+      "method": "jensenshannon",
+      "score": 0.026557563780590838,
+      "threshold": 0.08,
+      "drift": false
+    }
+  },
+  "fairness_gaps": {
+    "reference": {
+      "demographic_parity_gap": 0.0820095321700719,
+      "equal_opportunity_gap": 0.17096827223409505,
+      "false_positive_rate_gap": 0.06213963963963964,
+      "equalized_odds_gap": 0.17096827223409505
+    },
+    "current": {
+      "demographic_parity_gap": 0.07983184866379744,
+      "equal_opportunity_gap": 0.13888888888888884,
+      "false_positive_rate_gap": 0.07374206483337886,
+      "equalized_odds_gap": 0.13888888888888884
+    }
+  },
+  "prometheus": {
+    "version": "3.5.1",
+    "ui_url": "http://127.0.0.1:59843",
+    "exporter_url": "http://127.0.0.1:43199/metrics",
+    "thresholds": {
+      "catboost": 0.303141,
+      "cars_events": 0.9
+    },
+    "stages": [
+      {
+        "stage": "Эталон",
+        "state": "inactive",
+        "catboost": 0.3531409168081494,
+        "cars_events": 1.0
+      },
+      {
+        "stage": "После сдвига",
+        "state": "pending",
+        "catboost": 0.17167381974248927,
+        "cars_events": 0.6666666666666666
+      },
+      {
+        "stage": "После сдвига",
+        "state": "firing",
+        "catboost": 0.17167381974248927,
+        "cars_events": 0.6666666666666666
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.13.5",
+    "packages": {
+      "catboost": "1.2.8",
+      "evidently": "0.7.17",
+      "fairlearn": "0.13.0",
+      "prometheus-client": "0.22.1",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.3"
+    }
+  }
+}

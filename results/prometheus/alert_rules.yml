@@ -1,0 +1,17 @@
+groups:
+  - name: cars_monitoring
+    rules:
+      - alert: CatBoostF1Low
+        expr: cars_monitor_f1_score{pipeline="catboost",window="current"} < 0.303141
+        for: 4s
+        labels:
+          severity: warning
+        annotations:
+          summary: F1 CatBoost ниже порога
+      - alert: CarsEventsF1Low
+        expr: cars_monitor_f1_score{pipeline="cars_events",window="current"} < 0.9
+        for: 4s
+        labels:
+          severity: warning
+        annotations:
+          summary: F1 событий подсчёта ниже порога

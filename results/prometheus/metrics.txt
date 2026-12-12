@@ -1,0 +1,6 @@
+# HELP cars_monitor_f1_score F1 score for a labeled evaluation window
+# TYPE cars_monitor_f1_score gauge
+cars_monitor_f1_score{pipeline="catboost",window="reference"} 0.3531409168081494
+cars_monitor_f1_score{pipeline="catboost",window="current"} 0.17167381974248927
+cars_monitor_f1_score{pipeline="cars_events",window="reference"} 1.0
+cars_monitor_f1_score{pipeline="cars_events",window="current"} 0.6666666666666666
